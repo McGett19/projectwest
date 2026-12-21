@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Project West 2027</title>
-<meta name="claude:search" content="Project West 2027 is an open cross-country road trip caravan leaving Pennsylvania in summer 2027. The route loops around the country over about 20 days through 24+ states and about 10,000 miles — Badlands, Yellowstone, Glacier, Seattle, the Pacific coast to Los Angeles, the Grand Canyon, Utah, Colorado, back to PA. Anyone can join with their own car or find a carpool. Dark road-trip landing page with an interactive US route map and a link to join the group chat.">
+<meta name="claude:search" content="Project West 2027 is an open cross-country road trip caravan leaving Pennsylvania in summer 2027. The route loops around the country over about 20 days through 24+ states and about 10,000 miles — Badlands, Yellowstone, Glacier, Seattle, the Pacific coast to Los Angeles, the Grand Canyon, Utah, Colorado, back to PA. Anyone can join with their own car or find a carpool. Dark road-trip landing page with an interactive US route map and an application form to join the caravan.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -51,7 +51,7 @@ img,svg{display:block}
     <h1 class="h-ttl">Project<em>West</em></h1>
     <p class="h-tag">Twenty days. One big loop around the country. The route is coming together — come exactly as you are.</p>
     <div class="h-btns">
-      <a href="#join" class="btn-p">Join the GroupMe</a>
+      <a href="#join" class="btn-p">Apply to Join</a>
       <a href="#route" class="btn-g">See the Route ↓</a>
     </div>
   </div>
@@ -248,20 +248,69 @@ img,svg{display:block}
 .jig{margin-top:3rem}
 .jig a{display:inline-flex;align-items:center;gap:.55rem;font-size:.9rem;font-weight:600;color:var(--mut);border:1.5px solid var(--brd);padding:11px 24px;border-radius:50px;transition:border-color .2s,color .2s}
 .jig a:hover{border-color:var(--acc);color:var(--acc)}
+.aform{max-width:640px;margin:0 auto;text-align:left;display:grid;gap:1rem;background:var(--crd);border:1px solid var(--brd);border-radius:var(--rad);padding:clamp(1.2rem,4vw,2.2rem)}
+.fr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem}
+@media(max-width:560px){.fr{grid-template-columns:minmax(0,1fr)}}
+.aform label{display:grid;gap:.4rem;font-size:.85rem;font-weight:600;color:var(--txt)}
+.aform input,.aform select,.aform textarea{font:inherit;font-size:16px;font-weight:400;color:var(--txt);background:var(--bg);border:1.5px solid var(--brd);border-radius:10px;padding:12px 14px;min-height:46px;width:100%;transition:border-color .2s}
+.aform textarea{resize:vertical}
+.aform input:focus,.aform select:focus,.aform textarea:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px var(--dim)}
+.aform .bad{border-color:#E5484D}
+.aform .btn-join{justify-content:center;border:0;cursor:pointer;margin-top:.4rem;font-family:inherit}
+.aform .btn-join:disabled{opacity:.6;cursor:wait;transform:none}
+.ferr{color:#FF8A8A;font-size:.85rem}
+.adone{max-width:520px;margin:0 auto;background:var(--crd);border:1px solid rgba(232,136,42,.45);border-radius:var(--rad);padding:2.2rem 1.6rem}
+.adone h3{font-family:var(--ff);font-size:40px;color:var(--acc);margin-bottom:.6rem}
+.adone p{color:var(--mut);line-height:1.65}
 </style>
 <section id="join">
   <div class="w">
     <div class="ji">
       <p class="jeye">Get In on It</p>
       <h2 class="jh">The Road<br>Calls</h2>
-      <p class="jsub">Jump in the GroupMe to stay in the loop — route updates, carpool connections, and everything you need to know before we roll out.</p>
-      <a href="https://groupme.com/join_group/119227856/YrfnK6M3" class="btn-join" id="gme-btn" target="_blank" rel="noopener">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path d="M17 2H7a3 3 0 0 0-3 3v7a3 3 0 0 0 3 3h3l3 3 3-3h1a3 3 0 0 0 3-3V5a3 3 0 0 0-3-3Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-        Join the GroupMe
-      </a>
-      <p class="jnote">Open to everyone · Check the Announcements topic for route and dates</p>
+      <p class="jsub">Apply to roll with us. We read every application and send the GroupMe link to everyone we approve, where route updates and carpools happen.</p>
+      <form id="apply" class="aform" novalidate>
+        <div class="fr">
+          <label>Full name<input id="a-name" name="name" autocomplete="name" required></label>
+          <label>Phone<input id="a-phone" name="phone" type="tel" autocomplete="tel" required></label>
+        </div>
+        <div class="fr">
+          <label>Email<input id="a-email" name="email" type="email" autocomplete="email" required></label>
+          <label>Age<input id="a-age" name="age" type="number" min="14" max="99" inputmode="numeric" required></label>
+        </div>
+        <div class="fr">
+          <label>City and state<input id="a-city" name="city" placeholder="Morgantown, PA" required></label>
+          <label>School or church<input id="a-org" name="org"></label>
+        </div>
+        <label>Who told you about Project West?<input id="a-ref" name="ref" required></label>
+        <div class="fr">
+          <label>How much of the trip?
+            <select id="a-trip" name="trip" required>
+              <option value="">Choose one</option>
+              <option>The whole loop</option>
+              <option>Part of it (I'll join along the way)</option>
+              <option>Not sure yet</option>
+            </select>
+          </label>
+          <label>Bringing a car?
+            <select id="a-car" name="car" required>
+              <option value="">Choose one</option>
+              <option>No car, need a ride</option>
+              <option>Car, no open seats</option>
+              <option>Car, 1 open seat</option>
+              <option>Car, 2 open seats</option>
+              <option>Car, 3+ open seats</option>
+            </select>
+          </label>
+        </div>
+        <label>Why do you want to come?<textarea id="a-why" name="why" rows="4" required></textarea></label>
+        <p class="ferr" id="a-err" role="alert" hidden></p>
+        <button type="submit" class="btn-join" id="a-btn">Send Application</button>
+      </form>
+      <div class="adone" id="a-done" hidden tabindex="-1">
+        <h3>You're in the running.</h3>
+        <p>We got your application. Once we look it over, we'll text you the GroupMe link.</p>
+      </div>
       <div class="jig">
         <a href="https://instagram.com/dannymcgett" target="_blank" rel="noopener">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -330,5 +379,35 @@ footer strong{color:rgba(255,255,255,.5)}
 
 </script>
 <script src="usmap.js"></script>
+<script>
+/* Application form: answers go to the owner's Google Form, which feeds a Google Sheet. */
+{
+const FORM='https://docs.google.com/forms/d/e/1FAIpQLSf2QKSUGVJKKpUeoZaEQ1biyRj_M1r0H7_xDN2QRkHfuOHErg/formResponse';
+const MAP={'a-name':565685912,'a-phone':24318143,'a-email':2052489831,'a-age':320363711,'a-city':1206343080,'a-org':858383750,'a-ref':1485102459,'a-trip':1670848239,'a-car':1487888353,'a-why':1568357114};
+const f=document.getElementById('apply'),err=document.getElementById('a-err'),btn=document.getElementById('a-btn'),done=document.getElementById('a-done');
+f.addEventListener('input',e=>e.target.classList.remove('bad'));
+f.addEventListener('submit',async e=>{
+  e.preventDefault();
+  err.hidden=true;
+  let first=null;
+  for(const el of f.querySelectorAll('[required]')){
+    const ok=el.value.trim()!==''&&el.checkValidity();
+    el.classList.toggle('bad',!ok);
+    if(!ok&&!first)first=el;
+  }
+  if(first){err.textContent='Fill in the highlighted fields.';err.hidden=false;first.focus();return}
+  const body=new URLSearchParams();
+  for(const id in MAP)body.append('entry.'+MAP[id],document.getElementById(id).value.trim());
+  btn.disabled=true;btn.textContent='Sending…';
+  try{
+    await fetch(FORM,{method:'POST',mode:'no-cors',body});
+    f.reset();f.hidden=true;done.hidden=false;done.focus();
+  }catch(_){
+    err.textContent='That didn\'t send. Check your connection and try again, or DM @dannymcgett on Instagram.';err.hidden=false;
+  }finally{btn.disabled=false;btn.textContent='Send Application'}
+});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>

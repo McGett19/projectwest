@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Project West 2027</title>
+<meta name="claude:search" content="Project West 2027 is an open cross-country road trip caravan leaving Pennsylvania in summer 2027. The route loops around the country over about 20 days through 24+ states and about 10,000 miles — Badlands, Yellowstone, Glacier, Seattle, the Pacific coast to Los Angeles, the Grand Canyon, Utah, Colorado, back to PA. Anyone can join with their own car or find a carpool. Dark road-trip landing page with an interactive US route map and a link to join the group chat.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* single dark theme — deep midnight + amber accent */
+:root{
+  --bg:#06081A;--sur:#0C1024;--crd:#111526;--brd:#1D2641;
+  --acc:#E8882A;--dim:rgba(232,136,42,.12);--glo:rgba(232,136,42,.3);
+  --txt:#EBE7DE;--mut:#7880A0;
+  --ff:'Bebas Neue',impact,sans-serif;--fb:'Inter',system-ui,sans-serif;--rad:14px
+}
+@media(prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}}
+*,::before,::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;color-scheme:dark}
+body{background:var(--bg);color:var(--txt);font-family:var(--fb);overflow-x:hidden}
+.w{width:min(1100px,92vw);margin-inline:auto}
+a{color:inherit;text-decoration:none}
+img,svg{display:block}
+</style>
+</head>
+<body>
+
+<!-- ======= HERO ======= -->
+<style>
+#hero{position:relative;padding:clamp(90px,13vh,160px) 1.5rem clamp(80px,11vh,140px);text-align:center;overflow:hidden}
+#hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 50% 115%,rgba(232,136,42,.11) 0%,transparent 55%);pointer-events:none}
+#star-cvs{position:absolute;inset:0;pointer-events:none;opacity:.7}
+.hw{position:relative;z-index:1}
+.h-eye{font-size:.7rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--acc);margin-bottom:1.4rem;animation:fadeUp .55s .1s ease both}
+.h-ttl{font-family:var(--ff);font-size:clamp(90px,21vw,205px);line-height:.87;letter-spacing:.01em;animation:fadeUp .65s .25s ease both}
+.h-ttl em{color:var(--acc);font-style:normal;display:block}
+.h-tag{margin-top:1.6rem;font-size:clamp(.95rem,2vw,1.2rem);color:var(--mut);max-width:510px;margin-inline:auto;line-height:1.65;animation:fadeUp .65s .45s ease both}
+.h-btns{margin-top:2.8rem;display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;animation:fadeUp .65s .6s ease both}
+.btn-p{background:var(--acc);color:#06081A;font-weight:700;font-size:1rem;padding:15px 34px;border-radius:50px;transition:transform .2s,box-shadow .2s}
+.btn-p:hover{transform:translateY(-3px);box-shadow:0 12px 42px var(--glo)}
+.btn-g{border:1.5px solid var(--brd);font-size:1rem;padding:15px 34px;border-radius:50px;transition:border-color .2s,color .2s,transform .2s}
+.btn-g:hover{border-color:var(--acc);color:var(--acc);transform:translateY(-3px)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+</style>
+<section id="hero">
+  <div id="hero-bg" aria-hidden="true"></div>
+  <canvas id="star-cvs" aria-hidden="true"></canvas>
+  <div class="w hw">
+    <p class="h-eye">Summer 2027 &nbsp;·&nbsp; Cross-Country Caravan</p>
+    <h1 class="h-ttl">Project<em>West</em></h1>
+    <p class="h-tag">Twenty days. One big loop around the country. The route is coming together — come exactly as you are.</p>
+    <div class="h-btns">
+      <a href="#join" class="btn-p">Join the GroupMe</a>
+      <a href="#route" class="btn-g">See the Route ↓</a>
+    </div>
+  </div>
+</section>
+
+<!-- ======= STATS ======= -->
+<style>
+#stats{background:var(--sur);border-top:1px solid var(--brd);border-bottom:1px solid var(--brd)}
+.srow{display:grid;grid-template-columns:repeat(4,1fr)}
+.st{padding:2.2rem 1rem;text-align:center;position:relative}
+.st+.st::before{content:'';position:absolute;left:0;top:20%;height:60%;width:1px;background:var(--brd)}
+.sn{font-family:var(--ff);font-size:clamp(50px,8vw,86px);line-height:1;color:var(--acc)}
+.sl{margin-top:.35rem;font-size:.7rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+@media(max-width:580px){.srow{grid-template-columns:1fr 1fr}.st:nth-child(3)::before{display:none}}
+</style>
+<section id="stats">
+  <div class="w">
+    <div class="srow">
+      <div class="st"><div class="sn" data-to="20" data-pre="~" data-suf="">~20</div><div class="sl">Days on the Road</div></div>
+      <div class="st"><div class="sn" data-to="10" data-pre="" data-suf="K+">10K+</div><div class="sl">Miles Covered</div></div>
+      <div class="st"><div class="sn" data-to="24" data-pre="" data-suf="+">24+</div><div class="sl">States</div></div>
+      <div class="st"><div class="sn" data-to="2" data-pre="" data-suf="nd">2nd</div><div class="sl">Year Running</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= WHAT IS THIS ======= -->
+<style>
+#about{padding:5.5rem 0 5rem}
+.ah{text-align:center;margin-bottom:3.5rem}
+.eye{font-size:.7rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--acc);margin-bottom:.7rem}
+.sh{font-family:var(--ff);font-size:clamp(44px,7vw,72px);line-height:.93;text-wrap:balance}
+.ss{margin-top:.8rem;font-size:1rem;color:var(--mut);max-width:520px;line-height:1.72}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.card{background:var(--crd);border:1px solid var(--brd);border-radius:var(--rad);padding:2rem 1.6rem;transition:border-color .25s,transform .25s,box-shadow .25s}
+.card:hover{border-color:rgba(232,136,42,.45);transform:translateY(-5px);box-shadow:0 18px 50px rgba(0,0,0,.35)}
+.ci{font-size:1.8rem;margin-bottom:1.1rem}
+.ct{font-family:var(--ff);font-size:26px;margin-bottom:.6rem}
+.cb{font-size:.9rem;color:var(--mut);line-height:1.72}
+@media(max-width:700px){.cards{grid-template-columns:1fr}}
+</style>
+<section id="about">
+  <div class="w">
+    <div class="ah">
+      <p class="eye">What Is This</p>
+      <h2 class="sh">Not a Tour.<br>A Caravan.</h2>
+      <p class="ss" style="margin-inline:auto">This isn't something you buy into. It's an open caravan — you roll in your own car, link up with the group, and move together across the country.</p>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <div class="ci">🚗</div>
+        <h3 class="ct">Anyone Can Roll</h3>
+        <p class="cb">Drive your own car, carpool with someone, or join us at a stop along the route. You pick how much of the trip you do — all 20 days or just one leg.</p>
+      </div>
+      <div class="card">
+        <div class="ci">🗺️</div>
+        <h3 class="ct">Full Loop West</h3>
+        <p class="cb">We leave Pennsylvania, head west through the Badlands, Yellowstone, and Glacier up to Seattle, run down the Pacific coast to LA, then loop home through the Grand Canyon, Utah, and Colorado.</p>
+      </div>
+      <div class="card">
+        <div class="ci">⛪</div>
+        <h3 class="ct">More Than Miles</h3>
+        <p class="cb">Along the way we plan to stop at small churches and lend a hand, and we'll feed the homeless in cities on our route. The road is the method. The mission runs through every mile.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= ROUTE MAP ======= -->
+<style>
+#route{padding:5rem 0;background:var(--sur);border-top:1px solid var(--brd)}
+.rh{text-align:center;margin-bottom:2.8rem}
+.rcrumb{font-size:.82rem;color:var(--mut);margin-top:.6rem;font-weight:500;letter-spacing:.02em;line-height:1.6}
+.mbox{position:relative;border-radius:var(--rad);overflow:visible;border:1px solid var(--brd)}
+.mbox svg{width:100%;height:auto;display:block;border-radius:var(--rad)}
+.mtt{position:absolute;pointer-events:none;padding:11px 15px;background:var(--bg);border:1px solid rgba(232,136,42,.3);border-radius:10px;min-width:165px;max-width:215px;box-shadow:0 8px 28px rgba(0,0,0,.55);opacity:0;transition:opacity .18s;z-index:20;font-size:.82rem}
+.mtt.on{opacity:1}
+.mtt strong{font-family:var(--ff);font-size:19px;line-height:1.1;display:block;margin-bottom:3px}
+.mtt span{color:var(--mut);line-height:1.5;display:block}
+.mkey{text-align:center;margin-top:1.2rem;font-size:.77rem;color:var(--mut)}
+.stop-dot{cursor:pointer}
+.stop-dot .ring{transform-origin:0 0;animation:dotp 2.8s ease-in-out infinite}
+.stop-dot .dot{transition:transform .18s}
+.stop-dot:hover .dot,.stop-dot:focus .dot{transform:scale(1.4)}
+@keyframes dotp{0%,100%{transform:scale(1);opacity:.18}50%{transform:scale(2.4);opacity:.04}}
+.mbox{background:radial-gradient(ellipse at 50% 40%,#141a33,var(--crd) 70%);border-color:rgba(232,136,42,.25);box-shadow:0 30px 80px rgba(0,0,0,.45);overflow:hidden}
+.mscroll{overflow-x:auto}
+#usmap{width:100%;min-width:680px;height:auto;display:block}
+.states path{fill:#161c36;stroke:#0A0E22;stroke-width:.8;transition:fill .3s}
+.states path.on{fill:rgba(232,136,42,.16)}
+.states path:hover{fill:#1f2747}
+.states path.on:hover{fill:rgba(232,136,42,.28)}
+.nation{fill:none;stroke:#2a3458;stroke-width:1.2}
+.rglow{fill:none;stroke:#E8882A;stroke-width:9;opacity:0;transition:opacity 1.2s 2s}
+.drawn .rglow{opacity:.35}
+.rline{fill:none;stroke:#F5A052;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;transition:stroke-dashoffset 3.2s ease-in-out}
+.trav{fill:#fff;opacity:0;transition:opacity .6s 3s}
+.drawn .trav{opacity:1}
+.stp{cursor:pointer;outline:none}
+.stp .halo{fill:#E8882A;opacity:.18;transform-origin:0 0;animation:dotp 2.8s ease-in-out infinite}
+.stp .dot{fill:#E8882A;stroke:#06081A;stroke-width:2.5;transition:transform .2s,fill .2s}
+.stp .num{fill:#06081A;font:700 11px Inter,sans-serif;text-anchor:middle;pointer-events:none}
+.stp .lbl{fill:#EBE7DE;font:600 13px Inter,sans-serif;paint-order:stroke;stroke:#06081A;stroke-width:4px;stroke-linejoin:round;pointer-events:none}
+.stp:hover .dot,.stp:focus-visible .dot,.stp.act .dot{transform:scale(1.25);fill:#fff}
+.mtt .tsub{color:var(--acc);font-size:.72rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+.si.act{border-color:rgba(232,136,42,.6);transform:translateX(5px)}
+</style>
+<section id="route">
+  <div class="w">
+    <div class="rh">
+      <p class="eye">The Route</p>
+      <h2 class="sh">The Full Loop</h2>
+      <p class="rcrumb">PA · Badlands · Yellowstone · Glacier · Seattle · Oregon Coast · San Francisco · Yosemite · LA · Grand Canyon · Utah · Colorado · PA</p>
+    </div>
+    <div class="mbox" id="mbox">
+      <div class="mtt" id="mtt" role="tooltip"></div>
+    </div>
+    <p class="mkey">Tap a stop for details · Highlighted states are on the way · Rough sketch, final route coming soon</p>
+  </div>
+</section>
+
+<!-- ======= STOPS ======= -->
+<style>
+#stops{padding:5.5rem 0 5rem}
+.sth{text-align:center;margin-bottom:3rem}
+.slist{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.si{display:flex;gap:1.1rem;align-items:flex-start;padding:1.3rem 1.4rem;background:var(--crd);border:1px solid var(--brd);border-radius:var(--rad);transition:border-color .22s,transform .22s}
+.si:hover{border-color:rgba(232,136,42,.4);transform:translateX(5px)}
+.sinum{font-family:var(--ff);font-size:34px;color:var(--acc);min-width:34px;line-height:1.1;flex-shrink:0}
+.siname{font-family:var(--ff);font-size:22px;line-height:1.1;margin-bottom:.25rem}
+.sist{font-size:.68rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--acc);margin-bottom:.45rem}
+.sid{font-size:.87rem;color:var(--mut);line-height:1.65}
+@media(max-width:680px){.slist{grid-template-columns:1fr}}
+</style>
+<section id="stops">
+  <div class="w">
+    <div class="sth">
+      <p class="eye">The Stops</p>
+      <h2 class="sh">Every Stop,<br>Worth It</h2>
+    </div>
+    <div class="slist" id="slist"></div>
+  </div>
+</section>
+
+<!-- ======= MISSION ======= -->
+<style>
+#mission{padding:5.5rem 0;background:var(--sur);border-top:1px solid var(--brd)}
+.mi{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.mil .xico{width:44px;height:44px;color:var(--acc);margin-bottom:1.4rem}
+.mil .sh{margin-bottom:1.4rem}
+.mil p{color:var(--mut);font-size:.97rem;line-height:1.78;max-width:430px}
+.mir{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.mc{background:var(--crd);border:1px solid var(--brd);border-radius:var(--rad);padding:1.4rem;transition:border-color .22s}
+.mc:hover{border-color:rgba(232,136,42,.35)}
+.mcico{font-size:1.4rem;margin-bottom:.7rem}
+.mct{font-family:var(--ff);font-size:20px;margin-bottom:.35rem}
+.mcd{font-size:.82rem;color:var(--mut);line-height:1.6}
+@media(max-width:760px){.mi{grid-template-columns:1fr;gap:2.8rem}.mil p{max-width:100%}}
+@media(max-width:460px){.mir{grid-template-columns:1fr}}
+</style>
+<section id="mission">
+  <div class="w">
+    <div class="mi">
+      <div class="mil">
+        <svg class="xico" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+          <rect x="19" y="4" width="6" height="36" rx="3" fill="currentColor"/>
+          <rect x="4" y="17" width="36" height="6" rx="3" fill="currentColor"/>
+        </svg>
+        <p class="eye">The Mission</p>
+        <h2 class="sh">More Than<br>Just a<br>Road Trip</h2>
+        <p>Along the route we're reaching out to small churches — communities doing quiet work with limited resources — to see where we can roll up our sleeves and help. And in cities on our route, we'll be feeding the homeless. The road is the method. The mission runs through every mile.</p>
+      </div>
+      <div class="mir">
+        <div class="mc"><div class="mcico">🎨</div><h4 class="mct">Painting</h4><p class="mcd">Fresh coats on walls, fences, and anything that needs it.</p></div>
+        <div class="mc"><div class="mcico">🧹</div><h4 class="mct">Cleaning</h4><p class="mcd">Deep cleaning spaces that could use the love.</p></div>
+        <div class="mc"><div class="mcico">🛠️</div><h4 class="mct">Repairs</h4><p class="mcd">Fixing what's broken or worn down over time.</p></div>
+        <div class="mc"><div class="mcico">🍞</div><h4 class="mct">Feeding the Homeless</h4><p class="mcd">Sharing meals with people on the streets in cities along the way.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= JOIN ======= -->
+<style>
+#join{padding:7rem 0;text-align:center;position:relative;overflow:hidden}
+#join::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 55% 65% at 50% 50%,rgba(232,136,42,.07) 0%,transparent 65%);pointer-events:none}
+.ji{position:relative;z-index:1}
+.jeye{font-size:.7rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--acc);margin-bottom:1rem}
+.jh{font-family:var(--ff);font-size:clamp(62px,12vw,124px);line-height:.9;margin-bottom:1.4rem}
+.jsub{font-size:1.05rem;color:var(--mut);max-width:450px;margin-inline:auto;line-height:1.65;margin-bottom:2.8rem}
+.btn-join{display:inline-flex;align-items:center;gap:.7rem;background:var(--acc);color:#06081A;font-weight:700;font-size:1.1rem;padding:18px 46px;border-radius:50px;transition:transform .22s,box-shadow .22s}
+.btn-join:hover{transform:translateY(-4px);box-shadow:0 18px 52px var(--glo)}
+.jnote{margin-top:1.1rem;font-size:.78rem;color:var(--mut)}
+.jig{margin-top:3rem}
+.jig a{display:inline-flex;align-items:center;gap:.55rem;font-size:.9rem;font-weight:600;color:var(--mut);border:1.5px solid var(--brd);padding:11px 24px;border-radius:50px;transition:border-color .2s,color .2s}
+.jig a:hover{border-color:var(--acc);color:var(--acc)}
+</style>
+<section id="join">
+  <div class="w">
+    <div class="ji">
+      <p class="jeye">Get In on It</p>
+      <h2 class="jh">The Road<br>Calls</h2>
+      <p class="jsub">Jump in the GroupMe to stay in the loop — route updates, carpool connections, and everything you need to know before we roll out.</p>
+      <a href="https://groupme.com/join_group/119227856/YrfnK6M3" class="btn-join" id="gme-btn" target="_blank" rel="noopener">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M17 2H7a3 3 0 0 0-3 3v7a3 3 0 0 0 3 3h3l3 3 3-3h1a3 3 0 0 0 3-3V5a3 3 0 0 0-3-3Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Join the GroupMe
+      </a>
+      <p class="jnote">Open to everyone · Check the Announcements topic for route and dates</p>
+      <div class="jig">
+        <a href="https://instagram.com/dannymcgett" target="_blank" rel="noopener">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5"/>
+            <circle cx="12" cy="12" r="5"/>
+            <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+          </svg>
+          Follow the journey · @dannymcgett
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= FOOTER ======= -->
+<style>
+footer{padding:1.8rem;text-align:center;border-top:1px solid var(--brd)}
+footer p{font-size:.77rem;color:var(--mut)}
+footer strong{color:rgba(255,255,255,.5)}
+</style>
+<footer>
+  <p><strong>Project West 2027</strong> &nbsp;·&nbsp; Morgantown, PA &nbsp;·&nbsp; Questions? DM <a href="https://instagram.com/dannymcgett" style="color:var(--acc)" target="_blank" rel="noopener">@dannymcgett</a></p>
+</footer>
+
+<script>
+// ---- Starfield ----
+(function(){
+  const c=document.getElementById('star-cvs');
+  if(!c)return;
+  function draw(){
+    const W=c.parentElement.offsetWidth,H=c.parentElement.offsetHeight;
+    c.width=W;c.height=H;
+    const ctx=c.getContext('2d');
+    ctx.clearRect(0,0,W,H);
+    for(let i=0;i<220;i++){
+      const x=Math.random()*W,y=Math.random()*H;
+      const r=Math.random()*1.1+.2,a=Math.random()*.55+.08;
+      ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);
+      ctx.fillStyle=`rgba(255,255,255,${a})`;ctx.fill();
+    }
+  }
+  draw();
+  window.addEventListener('resize',draw,{passive:true});
+})();
+
+// ---- Stats counters ----
+(function(){
+  const els=document.querySelectorAll('.sn[data-to]');
+  els.forEach((el,i)=>{
+    const to=+el.dataset.to,pre=el.dataset.pre||'',suf=el.dataset.suf||'';
+    const dur=1600;
+    function run(){
+      const start=performance.now();
+      function step(now){
+        const p=Math.min((now-start)/dur,1);
+        const e=1-Math.pow(1-p,3);
+        el.textContent=pre+Math.round(e*to)+suf;
+        if(p<1)requestAnimationFrame(step);
+        else el.textContent=pre+to+suf;
+      }
+      requestAnimationFrame(step);
+    }
+    setTimeout(run,i*100);
+  });
+})();
+
+</script>
+<script src="usmap.js"></script>
+</body>
+</html>
